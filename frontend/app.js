@@ -28,11 +28,11 @@ function filterByDate() {
 }
 
 function exportToExcel() {
-  alert(currentBranchName + ' - Excel Export - Backend se hoga');
+  alert(currentBranchName + ' - Excel Export - Backend ');
 }
 
 function backupDB() {
-  alert('DB Backup - pg_dump se hoga');
+  alert('DB Backup -');
 }
 
 // Forms - 
