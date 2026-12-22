@@ -1,0 +1,82 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Georgia, serif; }
+
+.home {
+  min-height: 100vh;
+  background: url('rollsrisebg.jpeg') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+.branch-head {
+  background: white;
+  padding: 12px 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  margin-top: 95px !important; /*  */
+}
+.branch-bg { padding-top: 10px; }
+.title {
+  color: #4A2C1A;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.line { color: #C9A87A; margin-bottom: 20px; letter-spacing: 10px; }
+.line::before, .line::after { content: "—————"; color: #C9A87A; }
+
+.cards { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; }
+
+.card {
+  background: #FFFEFA;
+  width: 300px;
+  padding: 26px 22px 28px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  border: 1px solid #F0E6D6;
+}
+
+.shop-img {
+  width: 110px; height: 110px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #FFF3D6;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; position: relative;
+}
+.shop-img img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+.shop-emoji { font-size: 60px; }
+
+.card h3 { font-size: 32px; color: #3E2412; letter-spacing: 2px; }
+.sub { color: #B08D6B; font-style: italic; font-size: 20px; margin: 2px 0 18px; }
+
+.btn-brown {
+  display: flex; justify-content: center; align-items: center; gap: 8px;
+  background: #7A3A12; color: white;
+  padding: 12px; border-radius: 25px; text-decoration: none;
+  font-weight: 600; margin-bottom: 12px; font-family: 'Segoe UI', sans-serif;
+}
+.btn-brown span { font-size: 20px; }
+.btn-white {
+  display: block; background: white; color: #4A2C1A;
+  border: 1.2px solid #C9A87A; padding: 11px; border-radius: 25px;
+  text-decoration: none; font-weight: 600; font-size: 14px; font-family: 'Segoe UI', sans-serif;
+}
+.branch-bg { justify-content: flex-start; padding-top: 15px; }
+.back-btn { align-self: flex-start; text-decoration: none; color: #5C3D2E; font-weight: bold; background: white; padding: 8px 14px; border-radius: 20px; }
+.branch-head { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
+.branch-head h1 { font-size: 36px; color: #3E2412; letter-spacing: 2px; }
+.shop-img.small { width: 70px; height: 70px; margin: 0; }
+.filter-card, .table-card { background: white; width: 100%; max-width: 800px; padding: 15px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.filter-card input { padding: 8px; border: 1px solid #ddd; border-radius: 8px; }
+.btn-mini { background: #7A3A12; color: white; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; }
+.btn-mini.white { background: white; color: #7A3A12; border: 1px solid #C9A87A; }
+.table-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
+th { background: #FFF3D6; color: #5C3D2E; }
+.export-btn { background: #1A7F37; color: white; border: none; padding: 14px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
+.note { font-size: 12px; color: #6b6b6b; margin: 8px 0 20px; }
