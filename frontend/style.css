@@ -18,7 +18,7 @@
 .branch-head {
   background: linear-gradient(135deg, #3E2412, #7A3A12, #B7792B);
   width: 100%; max-width: 800px; text-align: center;
-  padding: 18px 20px;
+  padding: 10px 20px;
   border-radius: 16px;
   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
   margin-top: 0 !important;
@@ -125,8 +125,9 @@
 .back-btn { position: absolute; top: 15px; left: 20px; z-index: 5; text-decoration: none; color: #5C3D2E; font-weight: bold; background: white; padding: 8px 14px; border-radius: 20px; }
 
 .branch-head { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 5px 0 10px; }
-.branch-head h1 { font-size: 28px; color: white; letter-spacing: 3px; }
-.branch-head .sub { color: #FFD98A; margin: 0; }
+.branch-head h1 { font-size: 24px; color: white; letter-spacing: 3px; }
+.branch-head .sub { color: #FFD98A; margin: 0; font-size: 16px; }
+.shop-img.small { width: 65px; height: 65px; margin: 0; }
 .filter-card, .table-card { background: white; width: 100%; max-width: 800px; padding: 10px 15px; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
 .filter-card input { padding: 8px; border: 1px solid #ddd; border-radius: 8px; }
 .btn-mini { background: #7A3A12; color: white; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; }

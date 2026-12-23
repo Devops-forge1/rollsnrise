@@ -35,7 +35,7 @@
       <button onclick="addRow('purchaseTable')" class="btn-mini">+ Add Purchase</button>
     </div>
     <table>
-      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>❌</th></tr></thead>
+      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
       <tbody id="purchaseTable"></tbody>
     </table>
   </div>
@@ -44,10 +44,14 @@
   <div class="table-card">
     <div class="table-head">
       <h3>💰 Sales</h3>
+      / Set today's date by default
+document.getElementById('filterDate').value = new Date().toISOString().slice(0,10);
+
+loadData();
       <button onclick="addRow('salesTable')" class="btn-mini">+ Add Sale</button>
     </div>
     <table>
-      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>❌</th></tr></thead>
+      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
       <tbody id="salesTable"></tbody>
     </table>
   </div>
