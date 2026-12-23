@@ -14,15 +14,16 @@
   text-align: center;
   padding: 210px 20px 30px;
 }
-.branch-head {
-  background: white;
-  padding: 12px 20px;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-  margin-top: 95px !important;
-}
-.branch-bg { padding-top: 10px; }
 
+.branch-head {
+  background: linear-gradient(135deg, #3E2412, #7A3A12, #B7792B);
+  width: 100%; max-width: 800px; text-align: center;
+  padding: 18px 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  margin-top: 0 !important;
+}
+.branch-bg { position: relative; }
 /* Select Your Branch - Attractive Box Type Button */
 .title {
   display: inline-block;
@@ -120,13 +121,13 @@
   text-decoration: none; font-weight: 600; font-size: 14px; font-family: 'Segoe UI', sans-serif;
   transition: all 0.25s ease;
 }
-.btn-white:hover { background: #FFF8E8; border-color: #B7792B; }
-.branch-bg { justify-content: flex-start; padding-top: 15px; }
-.back-btn { align-self: flex-start; text-decoration: none; color: #5C3D2E; font-weight: bold; background: white; padding: 8px 14px; border-radius: 20px; }
-.branch-head { display: flex; align-items: center; gap: 12px; margin: 10px 0; }
-.branch-head h1 { font-size: 36px; color: #3E2412; letter-spacing: 2px; }
-.shop-img.small { width: 70px; height: 70px; margin: 0; }
-.filter-card, .table-card { background: white; width: 100%; max-width: 800px; padding: 15px; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
+.branch-bg { justify-content: flex-start; }
+.back-btn { position: absolute; top: 15px; left: 20px; z-index: 5; text-decoration: none; color: #5C3D2E; font-weight: bold; background: white; padding: 8px 14px; border-radius: 20px; }
+
+.branch-head { display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 5px 0 10px; }
+.branch-head h1 { font-size: 28px; color: white; letter-spacing: 3px; }
+.branch-head .sub { color: #FFD98A; margin: 0; }
+.filter-card, .table-card { background: white; width: 100%; max-width: 800px; padding: 10px 15px; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); }
 .filter-card input { padding: 8px; border: 1px solid #ddd; border-radius: 8px; }
 .btn-mini { background: #7A3A12; color: white; border: none; padding: 8px 14px; border-radius: 20px; cursor: pointer; }
 .btn-mini.white { background: white; color: #7A3A12; border: 1px solid #C9A87A; }
@@ -134,5 +135,5 @@
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 9px; border-bottom: 1px solid #eee; text-align: left; font-size: 14px; }
 th { background: #FFF3D6; color: #5C3D2E; }
-.export-btn { background: #1A7F37; color: white; border: none; padding: 14px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 5px; }
-.note { font-size: 12px; color: #6b6b6b; margin: 8px 0 20px; }
+.export-btn { background: #1A7F37; color: white; border: none; padding: 12px 28px; border-radius: 25px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 2px; }
+.note { font-size: 12px; color: #6b6b6b; margin: 5px 0 10px; }
