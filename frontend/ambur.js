@@ -4,6 +4,11 @@ const API = 'http://localhost:5000/api';
 let purchases = [];
 let sales = [];
 
+// Set today's date by default
+document.getElementById('filterDate').value = new Date().toISOString().slice(0,10);
+
+loadData();
+
 async function loadData() {
   const pRes = await fetch(API + '/purchases');
   purchases = await pRes.json();
@@ -44,12 +49,12 @@ function render() {
   let sList = sales.filter(r => !fDate || (r.date && r.date.slice(0,10) === fDate));
 
   document.getElementById('purchaseTable').innerHTML = pList.map(r =>
-    `<tr><td>${r.date ? r.date.slice(0,10) : ''}</td><td>${r.item}</td><td>${r.qty}</td><td>${r.rate}</td><td>${r.total}</td><td><button onclick="delRow('purchaseTable',${r.id})">❌</button></td></tr>`
-  ).join('') || '<tr><td colspan="6">Koi Purchase nahi</td></tr>';
+    `<tr><td>${r.date ? r.date.slice(0,10) : ''}</td><td>${r.item}</td><td>${r.qty}</td><td>${r.rate}</td><td>${r.total}</td><td><button onclick="delRow('purchaseTable',${r.id})">🗑️ </button></td></tr>`
+  ).join('') || '<tr><td colspan="6">No purchases found</td></tr>';
 
   document.getElementById('salesTable').innerHTML = sList.map(r =>
-    `<tr><td>${r.date ? r.date.slice(0,10) : ''}</td><td>${r.item}</td><td>${r.qty}</td><td>${r.rate}</td><td>${r.total}</td><td><button onclick="delRow('salesTable',${r.id})">❌</button></td></tr>`
-  ).join('') || '<tr><td colspan="6">Koi Sale nahi</td></tr>';
+    `<tr><td>${r.date ? r.date.slice(0,10) : ''}</td><td>${r.item}</td><td>${r.qty}</td><td>${r.rate}</td><td>${r.total}</td><td><button onclick="delRow('salesTable',${r.id})">🗑️ </button></td></tr>`
+  ).join('') || '<tr><td colspan="6">No sales found</td></tr>';
 
   let pTotal = pList.reduce((a,b)=>a+Number(b.total || 0),0);
   let sTotal = sList.reduce((a,b)=>a+Number(b.total || 0),0);
