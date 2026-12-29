@@ -6,12 +6,11 @@
 <title>Ambur - Rolls Rise</title>
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body>
 <div class="home branch-bg">
-
   <a href="index.html" class="back-btn">← Back</a>
-
   <div class="branch-head">
     <div class="shop-img small"><img src="shop.jpg"></div>
     <div>
@@ -20,43 +19,60 @@
     </div>
   </div>
 
-  <!-- Date Filter -->
   <div class="filter-card">
     <label>Date: <input type="date" id="filterDate"></label>
-    <button onclick="filterByDate()" class="btn-mini">Show</button>
     <button onclick="showAll()" class="btn-mini white">Show All</button>
     <span id="totalText"></span>
   </div>
 
-  <!-- PURCHASE TABLE CARD -->
   <div class="table-card">
     <div class="table-head">
       <h3>🛒 Purchase Items</h3>
-      <button onclick="addRow('purchaseTable')" class="btn-mini">+ Add Purchase</button>
+      <div style="display:flex; gap:8px;">
+        <button onclick="openAiScan()" class="btn-mini ai-btn">📷 AI Scan Bill</button>
+        <button onclick="addRow('purchaseTable')" class="btn-mini">+ Add Purchase</button>
+      </div>
     </div>
+    <div class="table-scroll">
     <table>
       <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
       <tbody id="purchaseTable"></tbody>
     </table>
   </div>
 
-  <!-- SALES TABLE CARD -->
   <div class="table-card">
     <div class="table-head">
       <h3>💰 Sales</h3>
       <button onclick="addRow('salesTable')" class="btn-mini">+ Add Sale</button>
     </div>
-    <table>
-      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
-      <tbody id="salesTable"></tbody>
-    </table>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
+        <tbody id="salesTable"></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- EXPORT -->
   <button onclick="exportExcel()" class="export-btn">📥 Export to Excel - DB Backup</button>
   <p class="note">- Purchase + Sales</p>
-
 </div>
+
+<!-- AI SCAN MODAL -->
+<input type="file" id="billImageInput" accept="image/*" capture="environment" style="display:none" onchange="scanBill(this)">
+<div id="aiModal" class="ai-modal" style="display:none;">
+  <div class="ai-modal-box">
+    <h3>🤖 AI Scan Result</h3>
+    <img id="billPreview" class="bill-preview">
+    <p id="scanStatus" class="scan-status"></p>
+    <p id="scanRawText" class="scan-raw"></p>
+    <div id="scanResults"></div>
+    <div class="ai-modal-actions">
+      <button onclick="confirmScannedItems()" class="btn-mini ai-btn">✅ Add All to Purchase</button>
+      <button onclick="closeAiModal()" class="btn-mini white">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <script src="ambur.js"></script>
 </body>
 </html>
