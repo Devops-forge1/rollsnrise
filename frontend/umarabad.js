@@ -104,7 +104,6 @@ function render() {
 function filterByDate(){ showAllData = false; render(); }
 function showAll(){ showAllData = true; render(); }
 
-// EXPORT - SAME AS YOURS - CSV
 // EXPORT - XLSX ONLY - Same as Ambur - Opens in LibreOffice
 function exportExcel() {
   let wb = XLSX.utils.book_new();
