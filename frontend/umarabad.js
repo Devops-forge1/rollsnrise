@@ -104,24 +104,36 @@ function render() {
 function filterByDate(){ showAllData = false; render(); }
 function showAll(){ showAllData = true; render(); }
 
-// EXPORT - SAME AS YOURS - CSV
+// EXPORT - XLSX ONLY - Same as Ambur - Opens in LibreOffice
 function exportExcel() {
-  let csv = "UMARABAD - Rolls Rise\n\n";
-  csv += "PURCHASE ITEMS\nDate,Item,Qty,Rate,Total\n";
-  purchases.forEach(r => { csv += `${r.date ? r.date.slice(0,10) : ''},${r.item},${r.qty},${r.rate},${r.total}\n`; });
-  csv += "\nSALES\nDate,Item,Qty,Rate,Total\n";
-  sales.forEach(r => { csv += `${r.date ? r.date.slice(0,10) : ''},${r.item},${r.qty},${r.rate},${r.total}\n`; });
-  let pTotal = purchases.reduce((a,b)=>a+Number(b.total||0),0);
-  let sTotal = sales.reduce((a,b)=>a+Number(b.total||0),0);
-  csv += `\nTotal Purchase,${pTotal}\nTotal Sales,${sTotal}\nProfit,${sTotal-pTotal}\n`;
-  let blob = new Blob([csv], { type: 'text/csv' });
-  let a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `Umarabad_RollsRise_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
-  showToast("📥 Downloaded!");
-}
+  let wb = XLSX.utils.book_new();
 
+  // Purchase Sheet - with totals at bottom
+  let pData = purchases.map(r => ({ Date: r.date ? r.date.slice(0,10) : '', Item: r.item, Qty: r.qty, Rate: r.rate, Total: r.total }));
+  let pTotal = purchases.reduce((a,b)=>a+Number(b.total||0),0);
+  pData.push({ Date:'', Item:'', Qty:'', Rate:'TOTAL', Total: pTotal });
+  let pSheet = XLSX.utils.json_to_sheet(pData.length ? pData : [{Date:'',Item:'',Qty:'',Rate:'',Total:''}]);
+  XLSX.utils.book_append_sheet(wb, pSheet, "Purchase");
+
+  // Sales Sheet - with totals at bottom
+  let sData = sales.map(r => ({ Date: r.date ? r.date.slice(0,10) : '', Item: r.item, Qty: r.qty, Rate: r.rate, Total: r.total }));
+  let sTotal = sales.reduce((a,b)=>a+Number(b.total||0),0);
+  sData.push({ Date:'', Item:'', Qty:'', Rate:'TOTAL', Total: sTotal });
+  let sSheet = XLSX.utils.json_to_sheet(sData.length ? sData : [{Date:'',Item:'',Qty:'',Rate:'',Total:''}]);
+  XLSX.utils.book_append_sheet(wb, sSheet, "Sales");
+
+  // Summary Sheet
+  let sumSheet = XLSX.utils.json_to_sheet([
+    { Branch: 'UMARABAD - Rolls Rise', Date: new Date().toISOString().slice(0,10) },
+    { Branch: 'Total Purchase', Date: pTotal },
+    { Branch: 'Total Sales', Date: sTotal },
+    { Branch: 'Profit', Date: sTotal - pTotal },
+  ]);
+  XLSX.utils.book_append_sheet(wb, sumSheet, "Summary");
+
+  XLSX.writeFile(wb, `Umarabad_RollsRise_${new Date().toISOString().slice(0,10)}.xlsx`);
+  showToast("📥 Excel downloaded");
+}
 // ============ SMART SCANNER - 1 CLICK, NO CHOICE ============
 function openAiScan(target) {
   scanTarget = target || 'purchase';
