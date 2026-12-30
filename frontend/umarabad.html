@@ -7,12 +7,25 @@
 <link rel="stylesheet" href="style.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+  /* BG FULL SCREEN FIX */
+  html, body { margin:0; padding:0; min-height:100vh; }
+  body { background:#fff8ee; }
+  .home.branch-bg {
+    min-height:100vh !important;
+    width:100% !important;
+    box-sizing:border-box;
+    background-size:cover !important;
+    background-position:center top !important;
+    background-repeat:no-repeat !important;
+    background-attachment:fixed;
+    padding-bottom:40px;
+  }
+</style>
 </head>
 <body>
 <div class="home branch-bg">
-
   <a href="index.html" class="back-btn">← Back</a>
-
   <div class="branch-head">
     <div class="shop-img small"><img src="shop.jpg"></div>
     <div>
@@ -21,7 +34,6 @@
     </div>
   </div>
 
-  <!-- Date Filter -->
   <div class="filter-card">
     <label>Date: <input type="date" id="filterDate" onchange="filterByDate()"></label>
     <button onclick="filterByDate()" class="btn-mini">Show</button>
@@ -29,7 +41,6 @@
     <span id="totalText"></span>
   </div>
 
-  <!-- PURCHASE TABLE CARD -->
   <div class="table-card">
     <div class="table-head">
       <h3>🛒 Purchase Items</h3>
@@ -38,13 +49,14 @@
         <button onclick="addRow('purchaseTable')" class="btn-mini">+ Add Purchase</button>
       </div>
     </div>
-    <table>
-      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
-      <tbody id="purchaseTable"></tbody>
-    </table>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
+        <tbody id="purchaseTable"></tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- SALES TABLE CARD -->
   <div class="table-card">
     <div class="table-head">
       <h3>💰 Sales</h3>
@@ -53,32 +65,77 @@
         <button onclick="addRow('salesTable')" class="btn-mini">+ Add Sale</button>
       </div>
     </div>
-    <table>
-      <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
-      <tbody id="salesTable"></tbody>
-    </table>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Rate ₹</th><th>Total ₹</th><th>🗑️</th></tr></thead>
+        <tbody id="salesTable"></tbody>
+      </table>
+    </div>
   </div>
 
   <button onclick="exportExcel()" class="export-btn">📥 Export to Excel - DB Backup</button>
   <p class="note"> - Purchase + Sales</p>
-
 </div>
 
-<!-- AI SCAN MODAL - SAME AS AMBUR -->
 <input type="file" id="billImageInput" accept="image/*" capture="environment" style="display:none" onchange="scanBill(this)">
+
+<!-- SCAN RESULT - ATTRACTIVE -->
 <div id="aiModal" class="ai-modal" style="display:none;">
-  <div class="ai-modal-box">
-    <h3>🤖 AI Scan Result</h3>
-    <img id="billPreview" class="bill-preview">
-    <p id="scanStatus" class="scan-status"></p>
-    <p id="scanRawText" class="scan-raw"></p>
-    <div id="scanResults"></div>
-    <div class="ai-modal-actions">
-      <button id="confirmScanBtn" onclick="confirmScannedItems()" class="btn-mini ai-btn">✅ Add All to Purchase</button>
-      <button onclick="closeAiModal()" class="btn-mini white">Cancel</button>
+  <div style="background:#fff; width:94%; max-width:480px; border-radius:24px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.35); max-height:90vh; overflow-y:auto;">
+    <div style="background:linear-gradient(135deg,#ff9800,#ff5722); padding:18px 20px; display:flex; align-items:center; gap:10px; color:#fff;">
+      <div style="background:#fff; width:45px; height:45px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:24px;">📷</div>
+      <div><h3 style="margin:0;">Scan Result</h3><p style="margin:2px 0 0 0; font-size:12px; opacity:0.9;">Check items & tap Add All</p></div>
+      <button onclick="closeAiModal()" style="margin-left:auto; background:rgba(255,255,255,0.9); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+    </div>
+    <div style="padding:16px;">
+      <img id="billPreview" style="width:100%; border-radius:14px; display:none; max-height:180px; object-fit:cover;">
+      <p id="scanStatus" style="background:#fff3e0; padding:10px 12px; border-radius:12px; font-size:13px; font-weight:600; color:#5d4037; margin:10px 0;"></p>
+      <p id="scanRawText" style="display:none;"></p>
+      <div id="scanResults"></div>
+      <button id="confirmScanBtn" onclick="confirmScannedItems()" style="width:100%; margin-top:14px; padding:14px; background:linear-gradient(135deg,#ff9800,#ff5722); color:#fff; border:none; border-radius:16px; font-size:16px; font-weight:800; cursor:pointer; box-shadow:0 6px 18px rgba(255,87,34,0.4);">✅ Add All to Purchase</button>
+      <button onclick="closeAiModal()" style="width:100%; margin-top:10px; padding:12px; background:#fff; border:1.5px solid #ddd; border-radius:16px; cursor:pointer;">Cancel</button>
     </div>
   </div>
 </div>
+
+<!-- ADD - ATTRACTIVE -->
+<div id="addModal" class="ai-modal" style="display:none;">
+  <div style="background:#fff; width:92%; max-width:420px; border-radius:24px; overflow:hidden; box-shadow:0 25px 60px rgba(0,0,0,0.35);">
+    <div style="background:linear-gradient(135deg,#ff9800,#ff5722); padding:20px; display:flex; align-items:center; gap:12px; position:relative;">
+      <div style="background:#fff; width:55px; height:55px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:28px;">🛒</div>
+      <div style="color:#fff;"><h2 id="addModalTitle" style="margin:0; font-size:22px;">Add Purchase</h2><p style="margin:2px 0 0 0; font-size:13px; opacity:0.9;">Enter details below</p></div>
+      <button onclick="closeAddRow()" style="position:absolute; right:12px; top:12px; background:rgba(255,255,255,0.9); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+    </div>
+    <div style="padding:20px;">
+      <label style="font-weight:800; font-size:14px;">📦 Item Name</label>
+      <input id="addItemName" placeholder="e.g. Chicken, Basmati Rice" style="width:100%; padding:13px 12px; border:2px solid #ffcc80; border-radius:14px; margin:6px 0 14px 0; font-size:15px; box-sizing:border-box;">
+      <div style="display:flex; gap:12px;">
+        <div style="flex:1;"><label style="font-weight:800; font-size:14px;">Qty</label><input id="addItemQty" type="number" placeholder="e.g. 10" style="width:100%; padding:13px 12px; border:2px solid #ffcc80; border-radius:14px; margin-top:6px; font-size:15px; box-sizing:border-box;"></div>
+        <div style="flex:1;"><label style="font-weight:800; font-size:14px;">Rate ₹</label><input id="addItemRate" type="number" placeholder="e.g. 120" style="width:100%; padding:13px 12px; border:2px solid #ffcc80; border-radius:14px; margin-top:6px; font-size:15px; box-sizing:border-box;"></div>
+      </div>
+      <div style="background:#fff3e0; border:1.5px solid #ffcc80; border-radius:16px; padding:12px 14px; margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-weight:700; color:#666;">🧮 Total Amount<br><small style="font-weight:400;">Qty × Rate</small></span><span id="addItemTotal" style="font-size:24px; font-weight:900; color:#e65100;">₹0</span>
+      </div>
+      <button onclick="saveAddRow()" style="width:100%; margin-top:16px; padding:14px; background:linear-gradient(135deg,#ff9800,#ff5722); color:#fff; border:none; border-radius:16px; font-size:17px; font-weight:800; cursor:pointer; box-shadow:0 6px 18px rgba(255,87,34,0.4);">Add Item →</button>
+      <button onclick="closeAddRow()" style="width:100%; margin-top:10px; padding:12px; background:#fff; border:1.5px solid #ddd; border-radius:16px; cursor:pointer;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE - ATTRACTIVE -->
+<div id="deleteModal" class="ai-modal" style="display:none;">
+  <div style="background:#fff; width:90%; max-width:380px; border-radius:24px; padding:26px 20px; text-align:center; box-shadow:0 25px 60px rgba(0,0,0,0.35);">
+    <div style="font-size:55px;">🗑️</div>
+    <h2 style="margin:8px 0 4px 0;">Delete this item?</h2>
+    <p id="deleteText" style="color:#666; margin:0 0 18px 0;">This cannot be undone.</p>
+    <div style="display:flex; gap:10px;">
+      <button onclick="closeDeleteModal()" style="flex:1; padding:13px; background:#fff; border:1.5px solid #ddd; border-radius:14px; cursor:pointer; font-weight:700;">Cancel</button>
+      <button onclick="confirmDeleteRow()" style="flex:1; padding:13px; background:#e53935; color:#fff; border:none; border-radius:14px; cursor:pointer; font-weight:800;">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" style="display:none; position:fixed; bottom:25px; left:50%; transform:translateX(-50%); background:#333; color:#fff; padding:12px 20px; border-radius:30px; font-size:14px; font-weight:600; z-index:9999; box-shadow:0 10px 30px rgba(0,0,0,0.3); white-space:nowrap;"></div>
 
 <script src="umarabad.js"></script>
 </body>
