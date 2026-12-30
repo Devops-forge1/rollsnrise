@@ -20,7 +20,7 @@
   </div>
 
   <div class="filter-card">
-    <label>Date: <input type="date" id="filterDate"></label>
+    <label>Date: <input type="date" id="filterDate" onchange="filterByDate()"></label>
     <button onclick="showAll()" class="btn-mini white">Show All</button>
     <span id="totalText"></span>
   </div>
@@ -29,7 +29,7 @@
     <div class="table-head">
       <h3>🛒 Purchase Items</h3>
       <div style="display:flex; gap:8px;">
-        <button onclick="openAiScan()" class="btn-mini ai-btn">📷 AI Scan Bill</button>
+        <button onclick="openAiScan('purchase')" class="btn-mini ai-btn">📷 Smart Scanner</button>
         <button onclick="addRow('purchaseTable')" class="btn-mini">+ Add Purchase</button>
       </div>
     </div>
@@ -43,7 +43,10 @@
   <div class="table-card">
     <div class="table-head">
       <h3>💰 Sales</h3>
-      <button onclick="addRow('salesTable')" class="btn-mini">+ Add Sale</button>
+      <div style="display:flex; gap:8px;">
+        <button onclick="openAiScan('sale')" class="btn-mini ai-btn">📷 Smart Scanner</button>
+        <button onclick="addRow('salesTable')" class="btn-mini">+ Add Sale</button>
+      </div>
     </div>
     <div class="table-scroll">
       <table>
@@ -67,7 +70,7 @@
     <p id="scanRawText" class="scan-raw"></p>
     <div id="scanResults"></div>
     <div class="ai-modal-actions">
-      <button onclick="confirmScannedItems()" class="btn-mini ai-btn">✅ Add All to Purchase</button>
+      <button id="confirmScanBtn" onclick="confirmScannedItems()" class="btn-mini ai-btn">✅ Add All to Purchase</button>
       <button onclick="closeAiModal()" class="btn-mini white">Cancel</button>
     </div>
   </div>

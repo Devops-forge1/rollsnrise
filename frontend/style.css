@@ -25,7 +25,7 @@
 }
 .branch-head h1 { font-size: 24px; color: white; letter-spacing: 3px; }
 .branch-head .sub { color: #FFD98A; margin: 0; font-size: 16px; }
-.branch-bg { position: relative; justify-content: flex-start; padding-top: 15px; }
+.branch-bg { position: relative; justify-content: flex-start; }
 .title {
   display: inline-block;
   background: linear-gradient(135deg, #7A3A12, #B7792B, #E8A93D);
@@ -125,3 +125,29 @@ th { background: #FFF3D6; color: #5C3D2E; }
 .table-scroll thead th { position: sticky; top: 0; background: #FFF3D6; z-index: 2; }
 .table-scroll::-webkit-scrollbar { width: 6px; }
 .table-scroll::-webkit-scrollbar-thumb { background: #C9A87A; border-radius: 10px; }
+/* FIX: AI Scan heading alignment */
+.scan-row {
+  display: grid !important;
+  grid-template-columns: 1fr 70px 80px 28px !important;
+  gap: 6px !important;
+  align-items: center !important;
+  margin-bottom: 6px !important;
+}
+.scan-row input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  text-align: left !important;
+}
+.scan-row input[type="number"] {
+  text-align: center !important;
+}
+.scan-head {
+  font-weight: 700 !important;
+  background: #fff3e0 !important;
+  padding: 6px 4px !important;
+  border-radius: 6px !important;
+}
+.scan-head span:nth-child(2),
+.scan-head span:nth-child(3) {
+  text-align: center !important;
+}

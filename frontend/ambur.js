@@ -15,6 +15,7 @@ function saveGeminiKey(){
 let purchases = [];
 let sales = [];
 let scannedItems = [];
+let scanTarget = 'purchase'; // NEW: purchase or sale - decides where AI Scan saves
 let showAllData = true; // NEW: Show ALL on load, don't filter by today
 
 document.getElementById('filterDate').value = new Date().toISOString().slice(0,10);
@@ -77,7 +78,11 @@ function exportExcel() {
 // ============ HYBRID AI SCAN - BOTH WAYS + POSTGRES ============
 let scanMode = localStorage.getItem('SCAN_MODE') || (getGeminiKey() ? 'gemini' : 'tesseract');
 
-function openAiScan() {
+function openAiScan(target) {
+  scanTarget = target || 'purchase';
+  // Change modal button text based on where it will save
+  const btn = document.getElementById('confirmScanBtn');
+  if (btn) btn.innerText = scanTarget === 'sale' ? '✅ Add All to Sales' : '✅ Add All to Purchase';
   const useGemini = confirm('AI Scan - Choose Mode:\n\nOK = 🤖 Gemini AI (Best for Handwritten)\nCancel = 📄 Tesseract (Free, Best for Printed)\n\nCurrent: ' + scanMode.toUpperCase());
   scanMode = useGemini ? 'gemini' : 'tesseract';
   localStorage.setItem('SCAN_MODE', scanMode);
@@ -207,7 +212,14 @@ function parseBillText(text) {
   return items;
 }
 function renderScanResults() {
-  document.getElementById('scanResults').innerHTML = scannedItems.map((it, i) => `
+  document.getElementById('scanResults').innerHTML = `
+    <div class="scan-row scan-head">
+      <span>Item</span>
+      <span>Qty</span>
+      <span>Rate ₹</span>
+      <span></span>
+    </div>
+  ` + scannedItems.map((it, i) => `
     <div class="scan-row">
       <input value="${(it.item || '').replace(/"/g, '')}" placeholder="Item" onchange="scannedItems[${i}].item=this.value">
       <input type="number" value="${it.qty}" placeholder="Qty" onchange="scannedItems[${i}].qty=Number(this.value)">
@@ -220,10 +232,11 @@ async function confirmScannedItems() {
   const valid = scannedItems.filter(it => it.item && it.qty > 0 && it.rate > 0);
   if (!valid.length) { alert('Please enter Item, Qty and Rate for at least 1 item'); return; }
   document.getElementById('scanStatus').innerText = `Saving ${valid.length} item(s) to Postgres...`;
-  for (const it of valid) { await fetch(API + '/purchases', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, item: it.item, qty: it.qty, rate: it.rate }) }); }
+  let endpoint = scanTarget === 'sale' ? '/sales' : '/purchases';
+  for (const it of valid) { await fetch(API + endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, item: it.item, qty: it.qty, rate: it.rate }) }); }
   try {
     const billImg = document.getElementById('billPreview') ? document.getElementById('billPreview').src : '';
     await fetch(API + '/scan-history', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ date, bill_image: (billImg || '').substring(0, 500), detected_items: valid }) });
   } catch(e) { console.log('Scan history save skipped (no table yet)', e); }
-  closeAiModal(); loadData(); alert(`✅ ${valid.length} purchase item(s) added to Postgres from AI Scan!`);
+  closeAiModal(); loadData(); alert(`✅ ${valid.length} ${scanTarget === 'sale' ? 'sale' : 'purchase'} item(s) added to Postgres from AI Scan!`);
 }
